@@ -1,0 +1,9 @@
+﻿# Python
+backend/venv/
+__pycache__/
+*.pyc
+.env
+
+# JavaScript / Node
+frontend/node_modules/
+frontend/dist/
