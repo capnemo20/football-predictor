@@ -1,8 +1,10 @@
 import pandas as pd
 
+
+
 matches = pd.read_csv("data/E0.csv")
 matches = matches.dropna(subset = ["FTHG", "FTAG"])
-
+assert (matches["Div"] == "E0").all(), f"Expected division E0, got {matches['Div'].unique()}"
 #League Averages
 league_home_avg = matches["FTHG"].mean()
 league_away_avg = matches["FTAG"].mean()
@@ -10,8 +12,8 @@ league_away_avg = matches["FTAG"].mean()
 print("League home avg:", round(league_home_avg, 2))
 print("League away avg:", round(league_away_avg, 2))
 
-
-
+# <<<<<<<------------------------------------------------>>>>>>
+#  HOME SCORED
 # --- Version 1: spelled out (loops + dictionaries) ---
 
 home_goals={}
@@ -30,13 +32,84 @@ for team in home_goals:
     home_scored_avg_long[team] = home_goals[team]/home_games[team]
     
     
-print("\nHome goals scored (loop): ")
+# print("\nHome avg goals scored (loop): ")
 
-for team in sorted(home_scored_avg_long):
-    print(team, round(home_scored_avg_long[team],2))
+# for team in sorted(home_scored_avg_long):
+#     print(team, round(home_scored_avg_long[team],2))
     
     
 # --- Shortcut: pandas groupby ---
-# home_scored_avg = matches.groupby("HomeTeam")["FTHG"].mean()
-# print("\nHome goals scored (groupby):")
-# print(home_scored_avg.round(2))
+home_scored_avg = matches.groupby("HomeTeam")["FTHG"].mean()
+print("\nHome goals scored (groupby):")
+print(home_scored_avg.round(2))
+# <<<<<<<------------------------------------------------>>>>>>
+
+# <<<<<<<------------------------------------------------>>>>>>
+#Home goals conceded
+# --- Version 1: spelled out (loops + dictionaries) ---
+
+# home_conceded_goals={}
+# home_games={}
+# for index, row in matches.iterrows():
+#     team_home_for_conceded=row["HomeTeam"]
+#     if team_home_for_conceded not in home_conceded_goals:
+#         home_conceded_goals[team_home_for_conceded] = 0
+#         home_games[team_home_for_conceded] = 0
+#     home_conceded_goals[team_home_for_conceded] = home_conceded_goals[team_home_for_conceded]+row["FTAG"]
+#     home_games[team_home_for_conceded] = home_games[team_home_for_conceded]+1
+    
+    
+# home_conceded_avg_long = {}
+# for team in home_conceded_goals:
+#     home_conceded_avg_long[team] = home_conceded_goals[team]/home_games[team]
+    
+
+# print("\nHome avg goals conceded (loop): ")
+# for team in sorted(home_conceded_avg_long):
+#     print(team, round(home_conceded_avg_long[team],2))
+    
+
+# --- Shortcut: pandas groupby ---
+home_conceded_avg=  matches.groupby("HomeTeam")["FTAG"].mean()
+print("\nHome goals conceded (groupby):")
+print(home_conceded_avg.round(2))
+# <<<<<<<------------------------------------------------>>>>>>
+
+# <<<<<<<------------------------------------------------>>>>>>
+# Away goals scored
+# --- Shortcut: pandas groupby ---
+away_scored_avg = matches.groupby("AwayTeam")["FTAG"].mean()
+print("\nAway goals scored (groupby): ")
+print(away_scored_avg.round(2))
+
+# <<<<<<<------------------------------------------------>>>>>>
+# Away goals conceded
+away_conceded_avg = matches.groupby("AwayTeam")["FTHG"].mean()
+print("\nAway goals conceded (groupby): ")
+print(away_conceded_avg.round(2))
+# <<<<<<<------------------------------------------------>>>>>>
+
+# <<<<<<<------------------------------------------------>>>>>>
+# HOME ATTACKING STRENGTH
+home_attack = matches.groupby("HomeTeam")["FTHG"].mean()/league_home_avg
+print("\nHome attacking strength (groupby): ")
+print(home_attack.round(2))
+
+# HOME DEFENSIVE STRENGTH
+home_defence = matches.groupby("HomeTeam")["FTAG"].mean()/league_away_avg
+print("\nHome defensive strength (groupby): ")
+print(home_defence.round(2))
+# <<<<<<<------------------------------------------------>>>>>>
+# <<<<<<<------------------------------------------------>>>>>>
+# AWAY ATTACKING STRENGTH
+away_attack = matches.groupby("AwayTeam")["FTAG"].mean()/league_away_avg
+print("\nAway attacking strength (groupby): ")
+print(away_attack.round(2))
+
+
+
+# AWAY DEFENSIVE STRENGTH
+away_defence = matches.groupby("AwayTeam")["FTHG"].mean()/league_home_avg
+print("\nAway defensive strength (groupby): ")
+print(away_defence.round(2))
+# <<<<<<<------------------------------------------------>>>>>>
