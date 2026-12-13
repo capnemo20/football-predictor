@@ -3,6 +3,7 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import './index.css'
 
 function App() {
   const [teams, setTeams] = useState([]);
@@ -16,7 +17,7 @@ function App() {
       .then(function (data) {
         setTeams(data.teams);
       });
-  }, []);
+  }, [setTeams]);
 
   // --- Version 2: shortcut with async/await (same result) ---
   // useEffect(() => {
@@ -29,11 +30,19 @@ function App() {
   // }, []);
 
   return (
-    <div>
-      <h1>My Football Agent</h1>
-      <ul>
+      
+    <div className="app">
+      <header className="header">
+        <h1>⚽ My Football Agent</h1>
+        <p>Premier League match predictions</p>
+      </header>
+
+      <ul className="team-list">
         {teams.map((team) => (
-          <li key={team}>{team}</li>
+          <li key={team} className="team-card">
+            <span className="badge">{team[0]}</span>
+            {team}
+          </li>
         ))}
       </ul>
     </div>
