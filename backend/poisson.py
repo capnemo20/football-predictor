@@ -113,3 +113,38 @@ away_defence = matches.groupby("AwayTeam")["FTHG"].mean()/league_home_avg
 print("\nAway defensive strength (groupby): ")
 print(away_defence.round(2))
 # <<<<<<<------------------------------------------------>>>>>>
+
+# <<<<<<<------------------------------------------------>>>>>>
+# NOW GOING TO ADD THE FUNCTIONALITY TO CALCULATE EXPECTED GOALS FOR A GIVEN MATCH
+                        #   || ||
+                            # V
+
+def expected_goals(home_team, away_team):
+    h_attack = home_attack[home_team]
+    h_defence = home_defence[home_team]
+    a_attack = away_attack[away_team]
+    a_defence = away_defence[away_team]
+    
+    home_xG = h_attack * a_defence * league_home_avg
+    away_xG = a_attack * h_defence * league_away_avg
+    
+    return home_xG, away_xG
+
+
+home_xG, away_xG = expected_goals("Liverpool", "Man City")
+print(f"Liverpool Home xG: {home_xG:.2f}")
+print(f"Man City Away xG: {away_xG:.2f}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+# <<<<<<<------------------------------------------------>>>>>>
