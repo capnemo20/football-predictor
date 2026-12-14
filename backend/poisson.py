@@ -136,8 +136,12 @@ print(f"Liverpool Home xG: {home_xG:.2f}")
 print(f"Man City Away xG: {away_xG:.2f}")
 
 
-
-
+# # shorter version of the function
+# def expected_goals(home_team, away_team):
+#     home_xG = home_attack[home_team] * away_defence[away_team] * league_home_avg
+#     away_xG = away_attack[away_team] * home_defence[home_team] * league_away_avg
+    
+#     return home_xG, away_xG
 
 
 
