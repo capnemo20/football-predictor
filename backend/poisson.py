@@ -155,24 +155,44 @@ print(f"{away} Away xG: {away_xG:.2f}")
 def poisson_prob(k, xg):
     return ((xg**k)*exp(-xg))/factorial(k)
 
-k=2
+k=5
 prob_k_goals = poisson_prob(k, home_xG)
 print(f"The chance of {home} scoring {k} goals against {away} is: {prob_k_goals*100:.1f}%")
 
-for goal in range(6):
+for goal in range(k):
     prob = poisson_prob(goal, home_xG)
     print(f"{home} {goal} goal probability is {prob*100:.1f}%")     
     
     
-    
-    
 
+# <<<<<<<------------------------------------------------>>>>>>
+# <<<<<<<------------------------------------------------>>>>>>
+# Chance of one exact score
+max_goals = 10
+home_win= 0 
+draw = 0
+away_win = 0
+best_prob = 0
+best_score = None
 
-
-
-
-
-
+for i in range(max_goals+1):
+    for j in range(max_goals+1):
+        score_prob = poisson_prob(i,home_xG)*poisson_prob(j,away_xG)
+        if i>j:
+            home_win+=score_prob
+        elif i<j:
+            away_win+=score_prob
+        else:
+            draw+=score_prob
+            
+        if score_prob>best_prob:
+            best_prob = score_prob
+            best_score = (i,j)
+print(f"{home} Win: {home_win*100:.1f}%")
+print(f"{away} Win: {away_win*100:.1f}%")
+print(f"Draw: {draw*100:.1f}%")
+print(f"Most likely score: {home} {best_score[0]}-{best_score[1]} {away} Best Probability: {best_prob*100:.1f}%")
+print(f"Sum of percentage: {(home_win+draw+away_win)*100:.1f}%")
 
 
 
