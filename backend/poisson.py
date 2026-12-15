@@ -1,5 +1,5 @@
 import pandas as pd
-
+from math import exp, factorial,pow
 
 
 matches = pd.read_csv("data/E0.csv")
@@ -130,10 +130,11 @@ def expected_goals(home_team, away_team):
     
     return home_xG, away_xG
 
-
-home_xG, away_xG = expected_goals("Liverpool", "Man City")
-print(f"Liverpool Home xG: {home_xG:.2f}")
-print(f"Man City Away xG: {away_xG:.2f}")
+home = "Arsenal"
+away = "Chelsea"
+home_xG, away_xG = expected_goals(home, away)
+print(f"{home} Home xG: {home_xG:.2f}")
+print(f"{away} Away xG: {away_xG:.2f}")
 
 
 # # shorter version of the function
@@ -142,6 +143,31 @@ print(f"Man City Away xG: {away_xG:.2f}")
 #     away_xG = away_attack[away_team] * home_defence[home_team] * league_away_avg
     
 #     return home_xG, away_xG
+
+
+
+
+# <<<<<<<------------------------------------------------>>>>>>
+# <<<<<<<------------------------------------------------>>>>>>
+# POISSON MATHS FOR EXACT SCORE
+
+# returns probability of k number of goals in a single match against xG
+def poisson_prob(k, xg):
+    return ((xg**k)*exp(-xg))/factorial(k)
+
+k=2
+prob_k_goals = poisson_prob(k, home_xG)
+print(f"The chance of {home} scoring {k} goals against {away} is: {prob_k_goals*100:.1f}%")
+
+for goal in range(6):
+    prob = poisson_prob(goal, home_xG)
+    print(f"{home} {goal} goal probability is {prob*100:.1f}%")     
+    
+    
+    
+    
+
+
 
 
 
