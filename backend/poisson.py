@@ -168,33 +168,97 @@ for goal in range(k):
 # <<<<<<<------------------------------------------------>>>>>>
 # <<<<<<<------------------------------------------------>>>>>>
 # Chance of one exact score
-max_goals = 10
-home_win= 0 
-draw = 0
-away_win = 0
-best_prob = 0
-best_score = None
+# max_goals = 10
+# home_win= 0 
+# draw = 0
+# away_win = 0
+# best_prob = 0
+# best_score = None
 
-for i in range(max_goals+1):
-    for j in range(max_goals+1):
-        score_prob = poisson_prob(i,home_xG)*poisson_prob(j,away_xG)
-        if i>j:
-            home_win+=score_prob
-        elif i<j:
-            away_win+=score_prob
-        else:
-            draw+=score_prob
+# for i in range(max_goals+1):
+#     for j in range(max_goals+1):
+#         score_prob = poisson_prob(i,home_xG)*poisson_prob(j,away_xG)
+#         if i>j:
+#             home_win+=score_prob
+#         elif i<j:
+#             away_win+=score_prob
+#         else:
+#             draw+=score_prob
             
-        if score_prob>best_prob:
-            best_prob = score_prob
-            best_score = (i,j)
-print(f"{home} Win: {home_win*100:.1f}%")
-print(f"{away} Win: {away_win*100:.1f}%")
-print(f"Draw: {draw*100:.1f}%")
-print(f"Most likely score: {home} {best_score[0]}-{best_score[1]} {away} Best Probability: {best_prob*100:.1f}%")
-print(f"Sum of percentage: {(home_win+draw+away_win)*100:.1f}%")
+#         if score_prob>best_prob:
+#             best_prob = score_prob
+#             best_score = (i,j)
+# print(f"{home} Win: {home_win*100:.1f}%")
+# print(f"{away} Win: {away_win*100:.1f}%")
+# print(f"Draw: {draw*100:.1f}%")
+# print(f"Most likely score: {home} {best_score[0]}-{best_score[1]} {away} Best Probability: {best_prob*100:.1f}%")
+# print(f"Sum of percentage: {(home_win+draw+away_win)*100:.1f}%")
 
 
 
+
+# <<<<<<<------------------------------------------------>>>>>>
+# <<<<<<<------------------------------------------------>>>>>>
+# Final Prediction
+
+def predict(home_team,away_team):
+    home_xG, away_xG = expected_goals(home_team,away_team)
+    home_win= 0 
+    draw = 0
+    away_win = 0
+    max_goals = 10
+    best_prob = 0
+    best_score = None
+    
+    for i in range(max_goals+1):
+        for j in range(max_goals+1):
+            score_prob = poisson_prob(i,home_xG)*poisson_prob(j,away_xG)
+            if i>j:
+                home_win+=score_prob
+            elif i<j:
+                away_win+=score_prob
+            else:
+                draw+=score_prob
+            
+            if score_prob>best_prob:
+                best_prob = score_prob
+                best_score = (i,j)
+    return {
+            "home_win":home_win,
+            "away_win":away_win,
+            "draw": draw,
+            "most_likely_score": best_score,
+            "most_likely_prob": best_prob,
+            "home_xG":home_xG,
+            "away_xG": away_xG
+            
+            
+        }
+        
+        
+home_team = "Arsenal"
+away_team = "Chelsea"    
+final_prediction = predict(home_team, away_team)
+score = final_prediction["most_likely_score"]
+print(
+    f"{home_team} Win: {final_prediction['home_win']*100:.1f}% "
+    f"\nDraw: {final_prediction['draw']*100:.1f}% "
+    f"\n{away_team} Win: {final_prediction['away_win']*100:.1f}% "
+    f"\nMost likely: {score[0]}-{score[1]} ({final_prediction['most_likely_prob']*100:.1f}%) "
+    f"\nHome xG: {final_prediction['home_xG']:.2f} "
+    f"\nAway xG: {final_prediction['away_xG']:.2f}"
+)
+home_team = "Man City"
+away_team = "Liverpool"    
+final_prediction = predict(home_team, away_team)
+score = final_prediction["most_likely_score"]
+print(
+    f"{home_team} Win: {final_prediction['home_win']*100:.1f}% "
+    f"\nDraw: {final_prediction['draw']*100:.1f}% "
+    f"\n{away_team} Win: {final_prediction['away_win']*100:.1f}% "
+    f"\nMost likely: {score[0]}-{score[1]} ({final_prediction['most_likely_prob']*100:.1f}%) "
+    f"\nHome xG: {final_prediction['home_xG']:.2f} "
+    f"\nAway xG: {final_prediction['away_xG']:.2f}"
+)
 
 # <<<<<<<------------------------------------------------>>>>>>
