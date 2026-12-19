@@ -38,11 +38,17 @@ def get_teams():
 # <<<<--------------Query Parameters---------------->>>>
 @app.get("/api/predict")
 def get_prediction(home:str, away:str):
-    if home not in home_attack:
-        raise HTTPException(status_code=404, detail= f"Sorry,{home} not Found")
-    elif away not in away_attack:
+    # if home not in home_attack:
+    #     raise HTTPException(status_code=404, detail= f"Sorry,{home} not Found")
+    # elif away not in away_attack:
         
-        raise HTTPException(status_code=404, detail= f"Sorry,{away} not Found")
+    #     raise HTTPException(status_code=404, detail= f"Sorry,{away} not Found")
         
-    return predict(home,away)
+    try:
+        return predict(home,away)
+    except KeyError as error:
+        missing_team = error.args[0]
+        raise HTTPException(status_code=404, detail= f"Sorry,{missing_team} not Found")
+    
+        
     
