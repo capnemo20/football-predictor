@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from poisson import predict
 
 app = FastAPI()
 
@@ -22,6 +23,7 @@ def home():
 def get_teams():
     teams = []
     teams.append("Arsenal")
+    teams.append("Chelsea")
     teams.append("Liverpool")
     teams.append("Man City")
     result = {"teams": teams}
@@ -30,4 +32,11 @@ def get_teams():
 # --- Version 2: shortcut (same result) ---
 # @app.get("/api/teams")
 # def get_teams():
-#     return {"teams": ["Arsenal", "Liverpool", "Man City"]}
+#     return {"teams": ["Arsenal","Chelsea", "Liverpool", "Man City"]}
+
+
+# <<<<--------------Query Parameters---------------->>>>
+@app.get("/api/predict")
+def get_prediction(home:str, away:str):
+    return predict(home,away)
+    
